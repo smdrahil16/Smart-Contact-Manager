@@ -11,8 +11,8 @@ import java.util.Properties;
 public class EmailService {
     public boolean sendEmail(String subject, String message, String receiver) {
 
-        String username="smdrahil167@gmail.com";
-        String password="vdurcxvwkpzdxqfs";
+        String username="your email";
+        String password="your password not mail id password";
         boolean flag=false;
 
         String host="smtp.gmail.com";
