@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="normal/base::layout(~{::section})">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Contact Detail</title>
+</head>
+
+<body>
+<section>
+    <!-- Show card only if contact exists -->
+    <div class="card mr-3 ml-3" th:if="${contact}">
+        <div class="card-body">
+
+            <div class="container text-center">
+
+                <!-- Profile Image -->
+                <img class="my_profile_picture"
+                     th:src="@{'/img/' + ${contact.image}}"
+                     style="height:300px; width:300px;"
+                     alt="profile photo" />
+
+                <!-- Name and Nickname -->
+                <h3 class="mt-3">
+                    <span th:text="${contact.name}"></span>
+                    (<span th:text="${contact.nickName}"></span>)
+                </h3>
+
+                <!-- Contact Info Table -->
+                <table class="table mt-3">
+                    <thead>
+                    <tr>
+                        <th scope="col">#ID</th>
+                        <th scope="col">SCMUSER <span th:text="${contact.cId}"></span></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th scope="row">Email</th>
+                        <td><span th:text="${contact.email}"></span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Phone</th>
+                        <td><span th:text="${contact.phone}"></span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Work</th>
+                        <td><span th:text="${contact.work}"></span></td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <!-- Description -->
+                <div class="description mt-3">
+                    <th:block th:utext="${contact.description}"></th:block>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="container mt-3">
+                    <!-- Delete Contact -->
+                    <a href="#" th:onclick="|deleteContact(${contact.cId})|" class="btn btn-danger btn-sm">Delete</a>
+
+                    <!-- Update Contact -->
+                    <form method="post" th:action="@{'/user/update-contact/' + ${contact.cId}}" class="mt-2 d-inline">
+                        <button type="submit" class="btn btn-primary btn-sm">Update</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Show message if contact does not exist -->
+    <h1 class="text-center p-3 bg-danger text-white" th:unless="${contact}">
+        You don't have permission to see this contact...
+    </h1>
+</section>
+</body>
+</html>

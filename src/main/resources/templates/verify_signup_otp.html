@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="base::layout(~{::section})">
+<head>
+    <meta charset="UTF-8" />
+    <title>Verify OTP</title>
+</head>
+<body>
+<section>
+    <div class="container text-center">
+        <h2>Enter OTP sent to your email</h2>
+
+        <!-- Show error if OTP wrong -->
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <form th:action="@{/verify-signup-otp}" method="post">
+            <div class="form-group">
+                <input type="number" name="otp" class="form-control" placeholder="Enter OTP" required />
+            </div>
+            <br />
+            <button type="submit" class="btn btn-success">Verify</button>
+        </form>
+    </div>
+</section>
+</body>
+</html>
